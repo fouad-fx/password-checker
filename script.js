@@ -1,3 +1,4 @@
+const common = ["password", "123456", "qwerty", "azerty", "admin", "welcome", "iloveyou"];
 const input = document.getElementById("password");
 const result = document.getElementById("result");
 
@@ -14,7 +15,19 @@ input.addEventListener("input", () => {
     if (/\d/.test(value)) score++;                           // a number
     if (/[^A-Za-z0-9]/.test(value)) score++;                 // a symbol
 
-    if (value.length < 8 || score <= 1) result.textContent = "Weak";
-    else if (score <= 3) result.textContent = "Medium";
-    else result.textContent = "Strong";
+    const lower = value.toLowerCase();
+    const isCommon = common.some((word) => lower.includes(word));
+
+    let rating = "Strong";
+    if (isCommon || value.length < 8 || score <= 1) rating = "Weak";
+    else if (score <= 3) rating = "Medium";
+
+    const tips = [];
+    if (isCommon) tips.push("avoid common words");
+    if (value.length < 12) tips.push("use 12+ characters");
+    if (!/[a-z]/.test(value) || !/[A-Z]/.test(value)) tips.push("mix upper and lower case");
+    if (!/\d/.test(value)) tips.push("add a number");
+    if (!/[^A-Za-z0-9]/.test(value)) tips.push("add a symbol");
+
+    result.textContent = tips.length ? `${rating}: ${tips.join(", ")}` : rating;
 });

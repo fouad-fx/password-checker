@@ -1,0 +1,8 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+input, meter { width: 100%; }
+input { box-sizing: border-box; padding: 10px; margin-bottom: 12px; }

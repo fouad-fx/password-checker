@@ -1,10 +1,12 @@
 const common = ["password", "123456", "qwerty", "azerty", "admin", "welcome", "iloveyou"];
 const input = document.getElementById("password");
 const result = document.getElementById("result");
+const bar = document.getElementById("bar");
 
 input.addEventListener("input", () => {
     const value = input.value;
     if (!value) {
+        bar.value = 0
         result.textContent = "";
         return;
     }
@@ -30,4 +32,7 @@ input.addEventListener("input", () => {
     if (!/[^A-Za-z0-9]/.test(value)) tips.push("add a symbol");
 
     result.textContent = tips.length ? `${rating}: ${tips.join(", ")}` : rating;
+    const levels = { Weak: [1, "red"], Medium: [2, "orange"], Strong: [3, "green"] };
+    bar.value = levels[rating][0];
+    result.style.color = levels[rating][1];
 });
